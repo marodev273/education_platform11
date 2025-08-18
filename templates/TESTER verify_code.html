@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block title %}تأكيد الحساب{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="margin-top: 5rem;">
+    <h1>تأكيد الحساب</h1>
+    <p style="text-align: center; margin-bottom: 1.5rem;">
+        لقد أرسلنا كود تأكيد مكون من 6 أرقام إلى بريدك الإلكتروني. يرجى إدخاله أدناه.
+    </p>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('verify_code') }}">
+        <div class="form-group">
+            <label for="code">كود التأكيد</label>
+            <input type="text" id="code" name="code" required maxlength="6" style="text-align: center; font-size: 1.5rem; letter-spacing: 5px;">
+        </div>
+        <button type="submit" class="submit-btn">تأكيد</button>
+    </form>
+</div>
+{% endblock %}
